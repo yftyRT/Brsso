@@ -252,7 +252,7 @@ app.post('/api/order', upload.single('proof'), async (req, res) => {
  * POST /webhook/<BOT_TOKEN>
  * Register with: https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://yourdomain.com/webhook/<TOKEN>
  */
-app.post(`/webhook/${BOT_TOKEN}`, express.json(), async (req, res) => {
+app.post(`/webhook/${BOT_TOKEN}`, async (req, res) => {
   res.sendStatus(200); // always ack quickly
 
   const update = req.body;
@@ -263,8 +263,12 @@ app.post(`/webhook/${BOT_TOKEN}`, express.json(), async (req, res) => {
   const chatId  = String(msg.chat?.id);
   const text    = msg.text.trim();
 
+  // DEBUG: مؤقت — شيل السطرين دول بعد ما تعرف الـ ID بتاعك
+  console.log(`[WEBHOOK] fromId=${fromId} chatId=${chatId} text=${text}`);
+  await tgSend(chatId, `🔍 Your ID: <code>${fromId}</code>`);
+
   if (!isAdmin(fromId)) {
-    await tgSend(chatId, '❌ Unauthorized.');
+    await tgSend(chatId, '❌ Unauthorized. Your ID: ' + fromId);
     return;
   }
 
