@@ -38,9 +38,9 @@ const FormData = require('form-data');
 // CONFIG
 // ─────────────────────────────────────────────────────────
 const PORT       = process.env.PORT             || 3000;
-const BOT_TOKEN  = '8502813466:AAGe1AE9JJmHIc6slclcbSwW8fgu79u4P8I';
-const CHAT_ID    = '1809289821';
-const ADMIN_IDS  = ['1809289821']; // ← Telegram user IDs للأدمن
+const BOT_TOKEN  = '7626130508:AAHMhRGJRLbtXMBQhbVVu8_hHWX5KO03Nlk';
+const CHAT_ID    = '1325821426';
+const ADMIN_IDS  = ['1325821426']; // ← Telegram user IDs للأدمن
 const TG_BASE    = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 const DB_PATH    = path.join(__dirname, 'beso.db');
